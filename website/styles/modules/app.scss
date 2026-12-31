@@ -35,11 +35,11 @@ $item-margin-left: 0.5rem;
     margin-left: 0;
     flex-basis: 100%;
     padding: 1.5rem 2rem;
+    box-shadow: 2px 4px 6px var(--app-top-shadow);
     &.wide {
       margin-left: 0;
       flex-basis: 100%;
     }
-    box-shadow:  2px 4px 6px var(--app-top-shadow);
   }
   .section {
     font-size: 1rem;
