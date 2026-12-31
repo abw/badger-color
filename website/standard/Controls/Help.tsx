@@ -1,0 +1,38 @@
+import Theme from '@/site/Theme'
+import ButtonHelp from '@/help/ButtonHelp'
+import HelpControl from '@/ui/Controls/Help'
+
+const Help = () =>
+  <HelpControl
+    label="Help for palette controls"
+    title="Palette Help"
+  >
+    <h3 className="mar-b-3">Palette Controls</h3>
+    <ButtonHelp
+      color={Theme.colors.clone}
+      icon="clone"
+      text="Clone the current palette"
+    />
+    <ButtonHelp
+      color={Theme.colors.examples}
+      icon="eye"
+      text="View UI examples"
+    />
+    <ButtonHelp
+      color={Theme.colors.clipboard}
+      icon="clipboard"
+      text="Copy palette data to clipboard"
+    />
+    <ButtonHelp
+      color={Theme.colors.download}
+      icon="download"
+      text="Download palette data as JSON"
+    />
+    <ButtonHelp
+      color={Theme.colors.help}
+      icon="info"
+      text="This help"
+    />
+  </HelpControl>
+
+export default Help

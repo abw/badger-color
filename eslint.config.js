@@ -20,6 +20,8 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      // allow { [uri]: _old, ...others } to remove an item from an object
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
       indent: [
         'error',
         2,

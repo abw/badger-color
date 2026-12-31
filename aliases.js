@@ -19,4 +19,5 @@ export default {
   '@/svg':      dir('./website/svg'),
   '@/theme':    dir('./website/theme'),
   '@/ui':       dir('./website/ui'),
+  '@/upload':   dir('./website/upload'),
 }

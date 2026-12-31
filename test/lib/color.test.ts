@@ -3,6 +3,7 @@ import {
   approximateCurvesFromStops, colorToHSL, hslToCSS, hslToGrey, hslToHex,
   hslToLuminance, interpolate5Stops, setHex, stopsFromCurves, rangeCSSItems
 } from '@/lib/utils'
+import type { Ranges } from '@/lib/types'
 import badgerCSS from '@/config/palette/badger-css.json'
 
 describe('color', () => {
@@ -22,7 +23,7 @@ describe('color', () => {
   })
 
   test('should match the hex values saved in the Badger CSS palette', () => {
-    for (const range of Object.values(badgerCSS.ranges)) {
+    for (const range of Object.values(badgerCSS.ranges as unknown as Ranges)) {
       for (const stop of Object.values(range.stops)) {
         expect(hslToHex(stop)).toBe(stop.hex)
       }

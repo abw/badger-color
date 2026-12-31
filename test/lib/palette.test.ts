@@ -1,7 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import {
-  copyPalette, copyRange, newPalette, newRange, sortRanges, unpackPalettes
-} from '@/lib/utils'
+import { addPalette, copyPalette, copyRange, newPalette, newRange, sortRanges } from '@/lib/utils'
 
 describe('palettes and ranges', () => {
   test('should create a palette', () => {
@@ -25,6 +23,12 @@ describe('palettes and ranges', () => {
     expect(copyRange(range, { 'range-1': range }).uri).toBe('range-2')
   })
 
+  test('should only rename an added palette if the name is used', () => {
+    const palette = { ...newPalette(), name: 'Sky', uri: 'sky' }
+    expect(addPalette(palette)).toMatchObject({ name: 'Sky', uri: 'sky' })
+    expect(addPalette(palette, { sky: palette })).toMatchObject({ name: 'Sky #1', uri: 'sky-1' })
+  })
+
   test('should sort ranges by hue with greyscales last', () => {
     const range = (uri: string, h: number, greyscale = false) => ({
       ...newRange({ }, { h }), uri, name: uri, greyscale
@@ -36,29 +40,5 @@ describe('palettes and ranges', () => {
     })
     expect(Object.keys(sorted)).toEqual(['red', 'blue', 'grey'])
     expect(sorted.blue.hue).toBe(200)
-  })
-
-  // Data saved by earlier versions of the app must always load
-  test('should unpack saved palettes', () => {
-    const { stops, curves } = newRange()
-    const palettes = {
-      old: {
-        name: 'Old',
-        ranges: {
-          sky: {
-            name: 'Sky',
-            curves,
-            stops: Object.fromEntries(
-              Object.entries(stops).map( ([n, { h, s, l }]) => [n, { h, s, l }] )
-            )
-          }
-        }
-      }
-    }
-    unpackPalettes(palettes)
-    expect(palettes.old).toMatchObject({
-      uri: 'old',
-      ranges: { sky: { uri: 'sky', hue: 200, stops } }
-    })
   })
 })

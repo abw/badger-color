@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/lib/*":      ["./lib/*"],
+      "@/config/*":   ["./config/*"],
+      "@/color/*":    ["./website/color/*"],
+      "@/editor/*":   ["./website/editor/*"],
+      "@/examples/*": ["./website/examples/*"],
+      "@/help/*":     ["./website/help/*"],
+      "@/palette/*":  ["./website/palette/*"],
+      "@/palettes/*": ["./website/palettes/*"],
+      "@/range/*":    ["./website/range/*"],
+      "@/site/*":     ["./website/site/*"],
+      "@/snippets/*": ["./website/snippets/*"],
+      "@/standard/*": ["./website/standard/*"],
+      "@/svg/*":      ["./website/svg/*"],
+      "@/theme/*":    ["./website/theme/*"],
+      "@/ui/*":       ["./website/ui/*"],
+      "@/upload/*":   ["./website/upload/*"]
+    },
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "types": ["node", "vite/client", "vite-plugin-svgr/client"],
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "allowJs": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleDetection": "force"
+  },
+  "include": ["lib", "bin", "website", "test"]
+}

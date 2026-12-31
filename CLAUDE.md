@@ -12,6 +12,7 @@ This repository is public. Don't add anything private to it, including here.
     pnpm dev           # the app, with Vite
     pnpm build:docs    # build the app into docs/
     pnpm lint
+    pnpm typecheck
     pnpm test          # one-off run; also test:watch and test:ui
 
 To check a build without changing `docs/`:
@@ -19,15 +20,21 @@ To check a build without changing `docs/`:
 
 ## Layout
 
-- `website/` the app (React). `main.jsx` is the entry point.
-  - `palettes/Context.jsx` all the state: options, palettes, ranges, stops and
-    curves. Most components get it from `Consumer()` or `usePalettes()`.
+- `website/` the app (React). `main.tsx` is the entry point.
+  - `palettes/Context.tsx` all the state, combined from one module each for
+    options, palettes, range, stops and curves in `palettes/state/`. Components
+    get it from `usePalettes()`, or from `usePalette()` or `useRange()` where a
+    palette or range is certain to exist.
   - `palette/` the page for one of the user's palettes, `range/` the range
     editor, `standard/` the read-only standard palettes.
   - `editor/` the hue, saturation and lightness graphs.
-  - `site/` layout, sidebar, router and links (`URLS.jsx`).
+  - `site/` layout, sidebar, router and links (`URLS.ts`).
+  - `ui/Controls/` the shared toolbar buttons and dialogues, which `palette/`,
+    `range/` and `standard/` specialise. `upload/` does the same for uploads.
   - `pages/` one route per file, discovered by the router.
+- `lib/types.ts` the palette, range, stop and curve types.
 - `lib/utils/` code with no React in it: colour, bezier curves, names, storage.
+  `parse.ts` checks palettes and ranges which come from outside the app.
 - `lib/import/` and `bin/import/` build the standard palettes in
   `config/palette/` from `config/source/`.
 - `test/` tests, which mirror `lib/`.
@@ -46,14 +53,19 @@ To check a build without changing `docs/`:
 - Tailwind numbers run the other way: 50 is the lightest, 950 the darkest.
 - Palettes are saved in the browser's `localStorage`, under
   `badger-color-palette-app`. Users have real work there, so any change to the
-  format must still load the old data.
+  format must still load the old data. If it can't be read, the original is
+  copied to `badger-color-palette-app-backup`.
 
 ## Gotchas
 
 - Contexts are built with `Model()` from `@abw/react-model`.
 - A form's `onSubmit` must return a response, e.g. `{ ok: true }`, or Badger Form
   reports an error.
-- Path aliases are in `aliases.js`.
+- Path aliases are in `aliases.js` and again in `tsconfig.json`.
+- Imports within `lib/` are relative and end in `.ts`, so that Node can run the
+  scripts in `bin/import/` without a build.
+- `bin/import/tailwind.ts` writes the same data as `config/palette/tailwind.json`
+  but in a different order, so running it makes a large diff.
 - Sass is pinned, and the stylesheets use `@import`, to match Badger CSS.
 - After upgrading Vite or React, restart the server and delete
   `node_modules/.vite` if the app fails to start.

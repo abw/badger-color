@@ -41,8 +41,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^6.30.6",
-    "react-syntax-highlighter": "^16.1.2",
-    "yup": "^1.7.1"
+    "react-syntax-highlighter": "^16.1.2"
   },
   "devDependencies": {
     "@abw/badger-filesystem": "^1.4.0",

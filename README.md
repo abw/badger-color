@@ -43,6 +43,7 @@ $ pnpm install
 | `pnpm test:watch` | Run the tests when a file changes |
 | `pnpm test:ui` | Run the tests with the Vitest UI and coverage |
 | `pnpm lint` | Check the source code |
+| `pnpm typecheck` | Check the types |
 | `pnpm build:docs` | Build the web site into `docs` |
 | `pnpm preview` | Preview the built web site |
 
