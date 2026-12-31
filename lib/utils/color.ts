@@ -23,8 +23,23 @@ export const hslToHex = (hsl: HSL) =>
 export const hslToLuminance = (hsl: HSL) =>
   hslToChroma(hsl).luminance()
 
-export const hslToGrey = (hsl: HSL) =>
-  chroma.hsl(0, 0, hslToLuminance(hsl)).hex()
+// The luminance at which black and white text have the same WCAG contrast
+const MID_LUMINANCE = Math.sqrt(1.05 * 0.05) - 0.05
+
+// Is black text easier to read on this color than white text?
+export const isLight = (hsl: HSL) =>
+  hslToLuminance(hsl) > MID_LUMINANCE
+
+// The grey with the same luminance.  Luminance is linear so it needs to have
+// the sRGB gamma curve applied to convert it to a color value.
+export function hslToGrey(hsl: HSL) {
+  const luminance = hslToLuminance(hsl)
+  const value = luminance <= 0.0031308
+    ? luminance * 12.92
+    : 1.055 * luminance ** (1 / 2.4) - 0.055
+  const grey = Math.round(value * 255)
+  return chroma(grey, grey, grey).hex()
+}
 
 export const hslToCSS = ({ h, s, l }: HSL) =>
   `hsl(${h} ${s}% ${l}%)`

@@ -59,12 +59,12 @@ const Help = () =>
     <ButtonHelp
       color={Theme.colors.undo}
       icon="undo"
-      text="Undo changes"
+      text="Reset stops or curves to the saved range"
     />
     <ButtonHelp
       color={Theme.colors.commit}
       icon="arrow-up"
-      text="Commit changes"
+      text="Copy the curves to the stops, or save them in the range"
     />
   </HelpControl>
 

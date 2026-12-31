@@ -1,14 +1,14 @@
 import Editor from '@/editor/index'
 import Header from './Header'
-import CurrentSwatches from './CurrentSwatches'
+import Current from './Current'
 import Stops from './Stops'
 import Curves from './Curves'
+import UnsavedChanges from './UnsavedChanges'
 
 const RangeEditor = () =>
   <section className="range">
     <Header/>
-    <h3>Current</h3>
-    <CurrentSwatches/>
+    <Current/>
     <Stops/>
     <Curves/>
     <div className="range-editor">
@@ -18,6 +18,7 @@ const RangeEditor = () =>
         <Editor curveName="l" title="Lightness"/>
       </div>
     </div>
+    <UnsavedChanges/>
   </section>
 
 export default RangeEditor

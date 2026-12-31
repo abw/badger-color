@@ -1,5 +1,5 @@
 import { setHex, stopValueFromCurve, hslAtStopFromCurves } from '@/lib/utils'
-import type { CurveName, Curves, HSL, Range, Stop, Stops } from '@/lib/types'
+import type { CurveName, Curves, HSL, RangeEdits, Stop, Stops } from '@/lib/types'
 import type { RangeState } from './Range'
 
 const mapStops = (stops: Stops, fn: (stop: Stop, n: number) => Stop): Stops =>
@@ -10,9 +10,9 @@ const mapStops = (stops: Stops, fn: (stop: Stop, n: number) => Stop): Stops =>
   )
 
 // Functions to change the stops in the working copy of a range
-export function stopsActions({ savedRange, setRange }: RangeState) {
-  const updateStops = (update: (range: Range) => Stops) =>
-    setRange( range => range && ({ ...range, stops: update(range) }) )
+export function stopsActions({ savedRange, changeRange }: RangeState) {
+  const updateStops = (update: (range: RangeEdits) => Stops) =>
+    changeRange( range => ({ ...range, stops: update(range) }) )
 
   const updateStop = (n: number, changes: Partial<Stop>) =>
     updateStops(

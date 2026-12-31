@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { URLS } from '@/site/URLS'
+import { WITHOUT_ASKING } from '@/site/navigation'
 import { copyRange } from '@/lib/utils'
 import { useRange } from '@/palettes/useRange'
 import Clipboard from '@/ui/Controls/Clipboard'
@@ -15,7 +16,7 @@ const Controls = () => {
   const { palette, range, saveRange, deleteRange } = useRange()
   const onDelete = () => {
     deleteRange(palette, range)
-    navigate(URLS.palette.home(palette.uri))
+    navigate(URLS.palette.home(palette.uri), WITHOUT_ASKING)
   }
   const onClone = () => {
     const clone = saveRange(palette, copyRange(range, palette.ranges))

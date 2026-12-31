@@ -157,9 +157,15 @@ const Index = () =>
       <p>
         A typical workflow is to edit the curves (yes, we&apos;re getting to
         that in just a minute), copy the curves to the stops, making any
-        adjustments to the stops, and then copy the curves to the current
+        adjustments to the stops, and then <b>Save</b> them in the current
         palette range.  So the direction of data flow is essentially upwards,
         working from the bottom to the top.
+      </p>
+      <p>
+        Your changes aren&apos;t kept until you save them.  We&apos;ll remind
+        you if you go to another page first.  You can also undo and redo
+        changes using the buttons at the top, or with <code>Ctrl-Z</code>{' '}
+        and <code>Shift-Ctrl-Z</code> (<code>Cmd</code> on a Mac).
       </p>
       <h2>H/S/L Graphs</h2>
       <p>
@@ -208,7 +214,7 @@ const Index = () =>
       <ul>
         <li>
           <b>JSON</b> - all the data for the palette.  This is the only format
-          that you can upload again, so use it to keep a backup.
+          that you can upload again.
         </li>
         <li>
           <b>CSS</b> - a single file which you can use in any web site.  It
@@ -227,6 +233,15 @@ const Index = () =>
       <p>
         You can also generate these from the JSON file on the command line
         using <a href="https://github.com/abw/badger-palette">Badger Palette</a>.
+      </p>
+
+      <h2>Backing Up Your Palettes</h2>
+      <p>
+        Your palettes are only saved in this web browser.  Click on{' '}
+        <b>Back Up All</b> in the <b>My Palettes</b> menu to download them all
+        in one file.  Click on <b>Restore</b> to load them again, here or in a
+        different browser.  It won&apos;t replace any palettes that you already
+        have.
       </p>
 
       <h2>Terminology <span className="small">(as used here)</span></h2>

@@ -4,6 +4,7 @@ import { usePalettes } from '@/palettes/Context'
 import UploadPalette from '@/upload/Palette'
 import { URLS } from '../URLS'
 import AddButtons from './AddButtons'
+import Backup from './Backup'
 import Palette from './Palette'
 
 const MyPalettes = () => {
@@ -32,6 +33,7 @@ const MyPalettes = () => {
           )
           : <div className="small pad-l-2 fgc-50">No custom palettes</div>
         }
+        <Backup/>
       </div>
       { upload && <UploadPalette close={() => setUpload(false)}/> }
     </>

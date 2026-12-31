@@ -1,6 +1,6 @@
 import { stopsFromCurves } from './color.ts'
 import { nameToURI, newName } from './names.ts'
-import type { Curve, Curves, Range, Ranges } from '../types.ts'
+import type { Curve, Curves, Range, RangeEdits, Ranges } from '../types.ts'
 
 const DEFAULT_H     = 200
 const DEFAULT_S     = 70
@@ -46,3 +46,21 @@ export const createCurve = (min: number, max: number): Curve => ({
   minControl: { x: 30, y: min },
   maxControl: { x: 70, y: max }
 })
+
+// Do two ranges have the same stops and curves?
+export const sameEdits = (a: RangeEdits, b: RangeEdits) =>
+  editValues(a) === editValues(b)
+
+const editValues = ({ stops, curves }: RangeEdits) =>
+  JSON.stringify([
+    // the hex is derived from the others, and locked can be false or missing
+    Object.entries(stops).map(
+      ([n, { h, s, l, locked }]) => [n, h, s, l, Boolean(locked)]
+    ),
+    [curves.h, curves.s, curves.l].map(
+      ({ min, max, minControl, maxControl }) => [
+        min, minControl.x, minControl.y,
+        max, maxControl.x, maxControl.y
+      ]
+    )
+  ])

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Fields, createForm, defineFields } from '@abw/badger-react-ui'
 import type { FormObject } from '@abw/badger-react-ui'
 import { URLS } from '@/site/URLS'
+import { WITHOUT_ASKING } from '@/site/navigation'
 import NameField from '@/ui/NameField'
 import URIField from '@/ui/URIField'
 import FormFooter from '@/ui/Controls/FormFooter'
@@ -44,7 +45,7 @@ const fields = defineFields<PaletteDetails>({
 
 const EditForm = ({ close }: { close: () => void }) => {
   const navigate = useNavigate()
-  const { palette, palettes, editPalette } = usePalette()
+  const { palette, palettes, range, editPalette } = usePalette()
   const [form, setForm] = useState<FormObject<PaletteDetails>>()
   const { name, uri, comment='', source='' } = palette
 
@@ -53,7 +54,13 @@ const EditForm = ({ close }: { close: () => void }) => {
     // before an onSuccess handler would be called, so navigate here instead
     editPalette(palette, details)
     close()
-    navigate(URLS.palette.home(details.uri))
+    // Stay in the range editor, if it's open, to keep any unsaved changes
+    navigate(
+      range
+        ? URLS.palette.range(details.uri, range.uri)
+        : URLS.palette.home(details.uri),
+      WITHOUT_ASKING
+    )
     return { ok: true }
   }
 

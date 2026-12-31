@@ -2,9 +2,9 @@ import type { Curve, CurveName, Curves } from '@/lib/types'
 import type { RangeState } from './Range'
 
 // Functions to change the curves in the working copy of a range
-export function curvesActions({ savedRange, setRange }: RangeState) {
+export function curvesActions({ savedRange, changeRange }: RangeState) {
   const setCurves = (update: (curves: Curves) => Curves) =>
-    setRange( range => range && ({ ...range, curves: update(range.curves) }) )
+    changeRange( range => ({ ...range, curves: update(range.curves) }) )
 
   const modCurve = (item: CurveName, changes: Partial<Curve>) =>
     setCurves(

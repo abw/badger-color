@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import {
   approximateCurvesFromStops, colorToHSL, hslToCSS, hslToGrey, hslToHex,
-  hslToLuminance, interpolate5Stops, setHex, stopsFromCurves, rangeCSSItems
+  hslToLuminance, interpolate5Stops, isLight, setHex, stopsFromCurves, rangeCSSItems
 } from '@/lib/utils'
 import type { Ranges } from '@/lib/types'
 import badgerCSS from '@/config/palette/badger-css.json'
@@ -20,6 +20,20 @@ describe('color', () => {
   test('should calculate luminance', () => {
     expect(hslToLuminance({ h: 0, s: 0, l: 100 })).toBe(1)
     expect(hslToGrey({ h: 0, s: 0, l: 0 })).toBe('#000000')
+  })
+
+  test('should not change the lightness of a grey', () => {
+    for (const l of [0, 1, 20, 50, 80, 100]) {
+      const grey = { h: 0, s: 0, l }
+      expect(hslToGrey(grey)).toBe(hslToHex(grey))
+    }
+  })
+
+  test('should choose the text color with the most contrast', () => {
+    expect(isLight({ h: 0, s: 0, l: 45 })).toBe(false)
+    expect(isLight({ h: 0, s: 0, l: 50 })).toBe(true)
+    expect(isLight({ h: 60, s: 100, l: 50 })).toBe(true)
+    expect(isLight({ h: 240, s: 100, l: 50 })).toBe(false)
   })
 
   test('should match the hex values saved in the Badger CSS palette', () => {

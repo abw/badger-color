@@ -14,7 +14,7 @@ type ControlName = 'minControl' | 'maxControl'
 
 const EditorModel = ({ title, curveName, scale=100 }: EditorProps) => {
   const {
-    range, options, modCurve, setStopItem,
+    range, options, modCurve, setStopItem, startChanges, endChanges,
     resetCurveItem, resetStopsItem, curveToStopsItem
   } = useRange()
   const { stops, curves } = range
@@ -76,6 +76,8 @@ const EditorModel = ({ title, curveName, scale=100 }: EditorProps) => {
     svgRef,
     yFactor,
     options,
+    startChanges,
+    endChanges,
     // display options
     showCurve,
     setShowCurve,

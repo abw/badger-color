@@ -79,6 +79,13 @@ input[type="color"]::-webkit-color-swatch {
   border-radius: 0.5em !important;
 }
 
+section.range .unsaved {
+  margin-left: 1em;
+  font-size: $size-small;
+  font-weight: normal;
+  color: var(--orange-50);
+}
+
 section.palette > header .controls,
 section.range > header .controls {
   flex-basis: 400px;

@@ -11,7 +11,8 @@ home page has a guide to editing the color ranges.
 
 Your palettes are saved in your web browser. Click on the download button to
 save a copy of the palette data as a JSON file. You can upload it again later,
-or in a different browser. Click on the link button to copy a link that you can
+or in a different browser. You can also back up all of your palettes in one file
+and restore them from it, using the buttons in the sidebar. Click on the link button to copy a link that you can
 send to someone else to give them a copy of the palette.
 
 ## Generate Stylesheets

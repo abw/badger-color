@@ -1,7 +1,7 @@
 import Info from './Info'
 import { classes, Icon } from '@abw/badger-react-ui'
 import { usePalettes } from '@/palettes/Context'
-import { hslToCSS, hslToGrey, hslToLuminance } from '@/lib/utils'
+import { hslToCSS, hslToGrey, isLight } from '@/lib/utils'
 import type { Stop } from '@/lib/types'
 
 export type SwatchProps = {
@@ -29,7 +29,7 @@ export const Swatch = ({
       className={
         classes(
           'swatch always-tooltip',
-          hslToLuminance(color) > 0.5 ? 'light' : 'dark',
+          isLight(color) ? 'light' : 'dark',
           { clickable },
           className
         )

@@ -39,6 +39,7 @@ To check a build without changing `docs/`:
   opens them.
 - `website/download/formats/` a module for each download format, discovered from
   the directory. The stylesheets come from `@abw/badger-palette/generate`.
+- `lib/backup/` backs up and restores all the user's palettes in one file.
 - `lib/import/` and `bin/import/` build the standard palettes in
   `config/palette/` from `config/source/`.
 - `test/` tests, which mirror `lib/`.

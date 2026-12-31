@@ -37,6 +37,9 @@ export type Range = {
   greyscale?: boolean
 }
 
+// The parts of a range which are changed in the range editor
+export type RangeEdits = Pick<Range, 'stops' | 'curves'>
+
 export type Ranges = Record<string, Range>
 
 export type Palette = {

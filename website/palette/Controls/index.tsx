@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { URLS } from '@/site/URLS'
+import { WITHOUT_ASKING } from '@/site/navigation'
 import { usePalette } from '@/palettes/usePalette'
 import DownloadPalette from '@/download/DownloadPalette'
 import Clipboard from '@/ui/Controls/Clipboard'
@@ -15,7 +16,7 @@ const Controls = () => {
   const { palette, clonePalette, deletePalette } = usePalette()
   const onDelete = () => {
     deletePalette(palette)
-    navigate('/')
+    navigate('/', WITHOUT_ASKING)
   }
   const onClone = () =>
     navigate(URLS.palette.home(clonePalette(palette).uri))

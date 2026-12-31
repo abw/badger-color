@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { clamper } from '@/lib/utils'
 import { useEditor } from './Context'
 import type { Point } from '@/lib/types'
@@ -25,13 +25,14 @@ const DraggablePoint = ({
   radius=3,
   className='control-point'
 }: DraggablePointProps) => {
-  const { svgRef } = useEditor()
+  const id = useId()
+  const { svgRef, startChanges, endChanges } = useEditor()
   const [drag, setDrag] = useState(false)
   const [enter, setEnter] = useState(false)
   const clampX = clamper(minX, maxX)
   const clampY = clamper(minY, maxY)
 
-  // convert the mouse position to the coordinates used in the graph
+  // convert the pointer position to the coordinates used in the graph
   const cursorPoint = (e: { clientX: number, clientY: number }): Point => {
     const CTM = svgRef.current?.getScreenCTM()
     return CTM
@@ -42,25 +43,40 @@ const DraggablePoint = ({
       : { x, y }
   }
 
-  const mouseDown = (e: React.MouseEvent) => {
-    // the mouse might not be exactly in the centre of the point
-    const start  = cursorPoint(e)
+  // This works for a mouse, pen or finger
+  const pointerDown = ({ pointerId, button, clientX, clientY }: React.PointerEvent) => {
+    if (drag || button !== 0) {
+      return
+    }
+    // the pointer might not be exactly in the centre of the point
+    const start  = cursorPoint({ clientX, clientY })
     const offset = { x: start.x - x, y: start.y - y }
 
-    const mouseMove = (e: MouseEvent) => {
+    const pointerMove = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) {
+        return
+      }
       const point = cursorPoint(e)
       setXY({
         x: clampX(point.x - offset.x),
         y: clampY(point.y - offset.y)
       })
     }
-    const mouseUp = () => {
+    const pointerUp = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) {
+        return
+      }
       setDrag(false)
-      window.removeEventListener('mousemove', mouseMove)
+      endChanges(id)
+      window.removeEventListener('pointermove', pointerMove)
+      window.removeEventListener('pointerup', pointerUp)
+      window.removeEventListener('pointercancel', pointerUp)
     }
     setDrag(true)
-    window.addEventListener('mousemove', mouseMove)
-    window.addEventListener('mouseup', mouseUp, { once: true })
+    startChanges(id)
+    window.addEventListener('pointermove', pointerMove)
+    window.addEventListener('pointerup', pointerUp)
+    window.addEventListener('pointercancel', pointerUp)
   }
 
   return (
@@ -68,10 +84,10 @@ const DraggablePoint = ({
       cx={x}
       cy={y}
       r={radius}
-      className={`${className} ${enter ? 'hover' : ''} ${drag ? 'drag' : ''}`}
-      onMouseDown={mouseDown}
-      onMouseEnter={() => setEnter(true)}
-      onMouseLeave={() => setEnter(false)}
+      className={`draggable ${className} ${enter ? 'hover' : ''} ${drag ? 'drag' : ''}`}
+      onPointerDown={pointerDown}
+      onPointerEnter={() => setEnter(true)}
+      onPointerLeave={() => setEnter(false)}
     />
   )
 }

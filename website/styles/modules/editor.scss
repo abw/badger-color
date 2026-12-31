@@ -43,6 +43,10 @@ div.editor {
     user-select: none;
     background-color: var(--background);
     border: 1px solid var(--outline);
+    // drag the points on a touch screen instead of scrolling the page
+    .draggable {
+      touch-action: none;
+    }
     .grid {
       rect {
         fill: none;

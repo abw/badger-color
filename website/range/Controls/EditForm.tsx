@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Fields, createForm, defineFields } from '@abw/badger-react-ui'
 import type { FormObject } from '@abw/badger-react-ui'
 import { URLS } from '@/site/URLS'
+import { WITHOUT_ASKING } from '@/site/navigation'
 import NameField from '@/ui/NameField'
 import URIField from '@/ui/URIField'
 import FormFooter from '@/ui/Controls/FormFooter'
@@ -48,9 +49,9 @@ const EditForm = ({ close }: { close: () => void }) => {
 
   const onSubmit = (details: RangeDetails) => {
     // navigate here rather than in onSuccess - see palette/Controls/EditForm
-    editRange(palette, range, details)
+    editRange(palette, range.uri, details)
     close()
-    navigate(URLS.palette.range(palette.uri, details.uri))
+    navigate(URLS.palette.range(palette.uri, details.uri), WITHOUT_ASKING)
     return { ok: true }
   }
 

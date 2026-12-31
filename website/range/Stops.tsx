@@ -1,6 +1,7 @@
 import Theme from '@/site/Theme'
 import { Button, useToggle } from '@abw/badger-react-ui'
 import { useRange } from '@/palettes/useRange'
+import TooltipButton from '@/ui/TooltipButton'
 import StopSwatches from './StopSwatches'
 
 const toggleOptions = [
@@ -21,13 +22,13 @@ const toggleOptions = [
 ]
 
 const Stops = () => {
-  const { palette, range, saveRange, resetStops } = useRange()
+  const { palette, range, unsaved, saveRange, resetStops } = useRange()
   const [option, Toggle] = useToggle({ options: toggleOptions })
   return (
     <>
       <div className="flex space end mar-b-2 mar-t-4">
         <h3>Stops</h3>
-        <div className="small flex">
+        <div className="small flex gap-2">
           <Toggle/>
           <Button
             iconLeft="undo"
@@ -36,15 +37,19 @@ const Stops = () => {
             onClick={resetStops}
             data-tooltip="top right"
             aria-label="Reset all stops"
-            className="mar-l-2 wd-7"
+            className="wd-7"
           />
-          <Button
-            icon="arrow-up"
-            color={Theme.colors.commit}
-            className="mar-l-2 icon"
+          <TooltipButton
+            text="Save"
+            iconLeft="arrow-up"
+            color={Theme.colors.save}
             onClick={() => saveRange(palette, range)}
-            data-tooltip="top right"
-            aria-label="Copy all stops into current range"
+            tooltip={
+              unsaved
+                ? 'Save the stops and curves in the current range'
+                : 'No changes to save'
+            }
+            disabled={! unsaved}
           />
         </div>
       </div>

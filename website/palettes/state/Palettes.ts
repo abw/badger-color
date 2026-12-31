@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   addPalette, copyPalette, loadPaletteApp, newPalette, PALETTE_APP, savePaletteApp
 } from '@/lib/utils'
+import { restoreBackup } from '@/lib/backup/index'
 import type { Palette, Palettes } from '@/lib/types'
 
 export type PaletteDetails = Pick<Palette, 'name' | 'uri' | 'comment' | 'source'>
@@ -35,7 +36,6 @@ export function usePalettesState() {
 
   const savePalette = (palette: Palette) => {
     savePalettes({ ...palettes, [palette.uri]: palette })
-    selectPalette(palette.uri)
     return palette
   }
 
@@ -47,6 +47,9 @@ export function usePalettesState() {
 
   const importPalette = (palette: Palette) =>
     savePalette( addPalette(palette, palettes) )
+
+  const restorePalettes = (backup: Palette[]) =>
+    savePalettes( restoreBackup(backup, palettes) )
 
   // The URI can be changed so we remove the old one and add the new one
   const editPalette = (palette: Palette, details: PaletteDetails) => {
@@ -70,6 +73,7 @@ export function usePalettesState() {
     createPalette,
     clonePalette,
     importPalette,
+    restorePalettes,
     editPalette,
     deletePalette
   }
