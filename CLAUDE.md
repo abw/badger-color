@@ -37,6 +37,8 @@ To check a build without changing `docs/`:
   `parse.ts` checks palettes and ranges which come from outside the app.
 - `lib/share/` the compact palette format used in shared links. `website/share/`
   opens them.
+- `website/download/formats/` a module for each download format, discovered from
+  the directory. The stylesheets come from `@abw/badger-palette/generate`.
 - `lib/import/` and `bin/import/` build the standard palettes in
   `config/palette/` from `config/source/`.
 - `test/` tests, which mirror `lib/`.

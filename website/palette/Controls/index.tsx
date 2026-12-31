@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router-dom'
 import { URLS } from '@/site/URLS'
 import { usePalette } from '@/palettes/usePalette'
+import DownloadPalette from '@/download/DownloadPalette'
 import Clipboard from '@/ui/Controls/Clipboard'
 import Clone from '@/ui/Controls/Clone'
 import Delete from '@/ui/Controls/Delete'
-import Download from '@/ui/Controls/Download'
 import Examples from '@/ui/Controls/Examples'
 import Share from '@/ui/Controls/Share'
 import Edit from './Edit'
@@ -35,11 +35,7 @@ const Controls = () => {
         label="Copy palette data to clipboard"
         data={palette}
       />
-      <Download
-        label="Download data for this palette"
-        name={palette.uri}
-        data={palette}
-      />
+      <DownloadPalette palette={palette}/>
       <Help/>
     </div>
   )

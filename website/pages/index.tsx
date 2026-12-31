@@ -41,7 +41,7 @@ const Index = () =>
       <ButtonHelp
         color={Theme.colors.download}
         icon="download"
-        text="Download the JSON data as a file."
+        text="Download the palette as JSON, CSS, Tailwind or SCSS."
       />
       <ButtonHelp
         color={Theme.colors.help}
@@ -201,11 +201,32 @@ const Index = () =>
         10 (or 5 if you&apos;ve got the <b>5 Stops</b> palette option enabled).
       </p>
 
-      <h2>Generating Stylesheets</h2>
+      <h2>Downloading a Palette</h2>
       <p>
-        Download the JSON data for your palette, then use{' '}
-        <a href="https://github.com/abw/badger-palette">Badger Palette</a>{' '}
-        to generate SCSS files from it.
+        Click on the blue <b>download</b> button and choose a format.
+      </p>
+      <ul>
+        <li>
+          <b>JSON</b> - all the data for the palette.  This is the only format
+          that you can upload again, so use it to keep a backup.
+        </li>
+        <li>
+          <b>CSS</b> - a single file which you can use in any web site.  It
+          defines variables like <code>--blue-50</code> and classes
+          like <code>.blue</code>, which sets <code>--color-50</code> and so on.
+        </li>
+        <li>
+          <b>Tailwind</b> - a theme for Tailwind 4.  Import it after Tailwind to
+          use classes like <code>bg-blue-500</code>.
+        </li>
+        <li>
+          <b>SCSS</b> - a zip file of SCSS files for configuring{' '}
+          <a href="https://badgerpower.com/badger-css/">Badger CSS</a>.
+        </li>
+      </ul>
+      <p>
+        You can also generate these from the JSON file on the command line
+        using <a href="https://github.com/abw/badger-palette">Badger Palette</a>.
       </p>
 
       <h2>Terminology <span className="small">(as used here)</span></h2>

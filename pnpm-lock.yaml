@@ -188,6 +188,9 @@ importers:
       '@abw/badger-css':
         specifier: ^2.0.1
         version: 2.0.1
+      '@abw/badger-palette':
+        specifier: ^1.1.1
+        version: 1.1.1
       '@abw/badger-react-ui':
         specifier: ^2.1.0
         version: 2.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -206,6 +209,9 @@ importers:
       chroma-js:
         specifier: ^3.3.2
         version: 3.3.2
+      client-zip:
+        specifier: ^2.6.0
+        version: 2.6.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -318,6 +324,11 @@ packages:
   '@abw/badger-maths@0.0.1':
     resolution: {integrity: sha512-leA5NWrOlDV8dhNhp8E0tE0OiwFZNUFhT49LYP3B6v/0cUM5G71ZlBrHR4/YFr0UZnUuen+YGKNB6iEw1NJ9qg==}
 
+  '@abw/badger-palette@1.1.1':
+    resolution: {integrity: sha512-PIr2zWna43MWMd1LJ3Q1ICY6NifYVJRXNG9s1SMqjO13VtBhZiPAKcfgALhPnKjdpGgWjDeJq4ghHKG1aXWHKg==}
+    engines: {node: '>=22.12'}
+    hasBin: true
+
   '@abw/badger-react-ui@2.1.0':
     resolution: {integrity: sha512-L0bmt3xBDLyz+Z/SPnnBodbecqF+As9OpBTmeXhOZH8Emzn8xPUZl/MF5cxl4AWVkapB2EdYvMll/Xtm/YDNlA==}
     peerDependencies:
@@ -329,6 +340,10 @@ packages:
 
   '@abw/badger-utils@1.2.7':
     resolution: {integrity: sha512-U3sUbwZ5ra8MrpPvIICwPH2t5L5n/eivtibF1gLpmhzsppqmNQ4OLGvf8WChV/4NYSSwWeGhqh45sBgTh67FCg==}
+
+  '@abw/badger@1.7.0':
+    resolution: {integrity: sha512-tFFvJChVlIiIFHopG55Z1fUX50Cu3Dl2351FhJRIj2bjopORv4FrtDbZzJc0Isqcyv9zXmFs/6dxdGHsierSOQ==}
+    hasBin: true
 
   '@abw/react-model@1.0.2':
     resolution: {integrity: sha512-1ogU38Z+q1Gkzfl1WIAM2HaJeijtJGy4xXGZe7UQZIVZ2zI5jk2ROUIh7/ZS7FA5IlOscPJrh408Wtyj6mg/Kg==}
@@ -823,6 +838,9 @@ packages:
   '@types/prismjs@1.26.6':
     resolution: {integrity: sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==}
 
+  '@types/prompts@2.4.9':
+    resolution: {integrity: sha512-qTxFi6Buiu8+50/+3DGIWLHM6QuWsEKugJnnP6iv2Mc4ncxE4A/OJkjuVOA+5X0X1S/nq5VJRa8Lu+nwcvbrKA==}
+
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
@@ -1104,8 +1122,15 @@ packages:
     resolution: {integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==}
     engines: {node: '>= 8.10.0'}
 
+  chokidar@4.0.3:
+    resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
+    engines: {node: '>= 14.16.0'}
+
   chroma-js@3.3.2:
     resolution: {integrity: sha512-A8vynXvin4ju3Md8XwI+JK0JAU0esTsKwnQcSB5wZkMwNJwMROpaK/8HdGuJKmTQ7KO50Yjs3PZlBGs4KnEiLg==}
+
+  client-zip@2.6.0:
+    resolution: {integrity: sha512-+JDh9eDN24rK1Bk/5zR8jQsiHV7NODTBXgJlvZIdAHGQzZdx9YS3zQegT8i/0Enf0gYIoHABIoaq4FCZzf+/+g==}
 
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
@@ -1120,6 +1145,10 @@ packages:
 
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
+
+  commander@14.0.3:
+    resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
+    engines: {node: '>=20'}
 
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
@@ -1549,6 +1578,10 @@ packages:
   keyv@4.5.4:
     resolution: {integrity: sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==}
 
+  kleur@3.0.3:
+    resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
+    engines: {node: '>=6'}
+
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
@@ -1789,6 +1822,10 @@ packages:
     resolution: {integrity: sha512-DEvV2ZF2r2/63V+tK8hQvrR2ZGn10srHbXviTlcv7Kpzw8jWiNTqbVgjO3IY8RxrrOUF8VPMQQFysYYYv0YZxw==}
     engines: {node: '>=6'}
 
+  prompts@2.4.2:
+    resolution: {integrity: sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==}
+    engines: {node: '>= 6'}
+
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
 
@@ -1836,6 +1873,10 @@ packages:
   readdirp@3.6.0:
     resolution: {integrity: sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==}
     engines: {node: '>=8.10.0'}
+
+  readdirp@4.1.2:
+    resolution: {integrity: sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg==}
+    engines: {node: '>= 14.18.0'}
 
   redent@3.0.0:
     resolution: {integrity: sha512-6tDA8g98We0zd0GvVeMT9arEOnTw9qM03L9cJXaCjrip1OO764RDBLBfrB4cwzNGDj5OA5ioymC9GkizgWJDUg==}
@@ -1897,6 +1938,9 @@ packages:
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
     engines: {node: '>=18'}
+
+  sisteransi@1.0.5:
+    resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
   snake-case@3.0.4:
     resolution: {integrity: sha512-LAOh4z89bGQvl9pFfNF8V146i7o7/CqFPbqzYgP+yYzDIDeS9HaNFtXABamRW+AQzEVODcvE79ljJ+8a9YSdMg==}
@@ -2196,6 +2240,12 @@ snapshots:
     dependencies:
       big.js: 6.2.2
 
+  '@abw/badger-palette@1.1.1':
+    dependencies:
+      '@abw/badger': 1.7.0
+      '@abw/badger-filesystem': 1.4.0
+      '@abw/badger-utils': 1.2.7
+
   '@abw/badger-react-ui@2.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@abw/badger-css': 2.0.1
@@ -2218,6 +2268,17 @@ snapshots:
       '@abw/badger-utils': 1.2.7
 
   '@abw/badger-utils@1.2.7': {}
+
+  '@abw/badger@1.7.0':
+    dependencies:
+      '@abw/badger-codecs': 1.3.3
+      '@abw/badger-filesystem': 1.4.0
+      '@abw/badger-timestamp': 1.2.3
+      '@abw/badger-utils': 1.2.7
+      '@types/prompts': 2.4.9
+      chokidar: 4.0.3
+      commander: 14.0.3
+      prompts: 2.4.2
 
   '@abw/react-model@1.0.2(react@19.3.1)':
     dependencies:
@@ -2696,6 +2757,11 @@ snapshots:
 
   '@types/prismjs@1.26.6': {}
 
+  '@types/prompts@2.4.9':
+    dependencies:
+      '@types/node': 24.19.5
+      kleur: 3.0.3
+
   '@types/react-dom@19.3.0(@types/react@19.3.4)':
     dependencies:
       '@types/react': 19.3.4
@@ -2980,7 +3046,13 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
+  chokidar@4.0.3:
+    dependencies:
+      readdirp: 4.1.2
+
   chroma-js@3.3.2: {}
+
+  client-zip@2.6.0: {}
 
   color-convert@2.0.1:
     dependencies:
@@ -2993,6 +3065,8 @@ snapshots:
       delayed-stream: 1.0.0
 
   comma-separated-tokens@2.0.3: {}
+
+  commander@14.0.3: {}
 
   concat-map@0.0.1: {}
 
@@ -3413,6 +3487,8 @@ snapshots:
     dependencies:
       json-buffer: 3.0.1
 
+  kleur@3.0.3: {}
+
   levn@0.4.1:
     dependencies:
       prelude-ls: 1.2.1
@@ -3617,6 +3693,11 @@ snapshots:
 
   prismjs@1.30.0: {}
 
+  prompts@2.4.2:
+    dependencies:
+      kleur: 3.0.3
+      sisteransi: 1.0.5
+
   property-information@7.2.0: {}
 
   psl@1.15.0:
@@ -3661,6 +3742,8 @@ snapshots:
   readdirp@3.6.0:
     dependencies:
       picomatch: 2.3.2
+
+  readdirp@4.1.2: {}
 
   redent@3.0.0:
     dependencies:
@@ -3733,6 +3816,8 @@ snapshots:
       '@polka/url': 1.0.0-next.29
       mrmime: 2.0.1
       totalist: 3.0.1
+
+  sisteransi@1.0.5: {}
 
   snake-case@3.0.4:
     dependencies:

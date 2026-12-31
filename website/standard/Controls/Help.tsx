@@ -32,7 +32,7 @@ const Help = () =>
     <ButtonHelp
       color={Theme.colors.download}
       icon="download"
-      text="Download palette data as JSON"
+      text="Download the palette as JSON, CSS, Tailwind or SCSS"
     />
     <ButtonHelp
       color={Theme.colors.help}

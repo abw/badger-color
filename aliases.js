@@ -7,6 +7,7 @@ export default {
   '@/lib':      dir('./lib'),
   '@/config':   dir('./config'),
   '@/color':    dir('./website/color'),
+  '@/download': dir('./website/download'),
   '@/editor':   dir('./website/editor'),
   '@/examples': dir('./website/examples'),
   '@/help':     dir('./website/help'),

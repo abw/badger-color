@@ -4,6 +4,7 @@
       "@/lib/*":      ["./lib/*"],
       "@/config/*":   ["./config/*"],
       "@/color/*":    ["./website/color/*"],
+      "@/download/*": ["./website/download/*"],
       "@/editor/*":   ["./website/editor/*"],
       "@/examples/*": ["./website/examples/*"],
       "@/help/*":     ["./website/help/*"],

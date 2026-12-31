@@ -11,16 +11,20 @@ home page has a guide to editing the color ranges.
 
 Your palettes are saved in your web browser. Click on the download button to
 save a copy of the palette data as a JSON file. You can upload it again later,
-or in a different browser.
+or in a different browser. Click on the link button to copy a link that you can
+send to someone else to give them a copy of the palette.
 
 ## Generate Stylesheets
 
-Use [@abw/badger-palette](https://github.com/abw/badger-palette) to generate
-stylesheets from the JSON file.
+You can also download a palette as a CSS file, a Tailwind theme, or a zip of SCSS
+files for [Badger CSS](https://badgerpower.com/badger-css/).
+
+Use [@abw/badger-palette](https://github.com/abw/badger-palette) to generate the
+same files from the JSON file on the command line.
 
 ```bash
 $ pnpm add -D @abw/badger-palette
-$ pnpm badger-palette -p path/to/palette.json -o styles/color
+$ pnpm badger-palette -p path/to/palette.json -o styles/color -f css
 ```
 
 This replaces the `badger-color-scss` command that was in earlier versions of
