@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import { addPalette, copyPalette, loadPaletteApp, newPalette, savePaletteApp } from '@/lib/utils'
+import { useEffect, useState } from 'react'
+import {
+  addPalette, copyPalette, loadPaletteApp, newPalette, PALETTE_APP, savePaletteApp
+} from '@/lib/utils'
 import type { Palette, Palettes } from '@/lib/types'
 
 export type PaletteDetails = Pick<Palette, 'name' | 'uri' | 'comment' | 'source'>
@@ -10,6 +12,21 @@ export function usePalettesState() {
   const palette: Palette | undefined = paletteURI
     ? palettes[paletteURI]
     : undefined
+
+  // Load any changes made in another browser tab, otherwise they would be lost
+  // the next time that we save the palettes in this one
+  useEffect(
+    () => {
+      const onStorage = ({ key }: StorageEvent) => {
+        if (key === PALETTE_APP) {
+          setPalettes(loadPaletteApp().palettes)
+        }
+      }
+      window.addEventListener('storage', onStorage)
+      return () => window.removeEventListener('storage', onStorage)
+    },
+    []
+  )
 
   const savePalettes = (palettes: Palettes) => {
     setPalettes(palettes)

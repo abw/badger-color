@@ -30,6 +30,12 @@ const Help = () =>
       text="View UI examples"
     />
     <ButtonHelp
+      color={Theme.colors.share}
+      icon="link"
+      text="Copy a link to share this palette"
+      subtext="(anyone who opens it gets their own copy as it is now)"
+    />
+    <ButtonHelp
       color={Theme.colors.clipboard}
       icon="clipboard"
       text="Copy palette data to clipboard"

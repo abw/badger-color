@@ -5,6 +5,7 @@ import Clipboard from '@/ui/Controls/Clipboard'
 import Clone from '@/ui/Controls/Clone'
 import Download from '@/ui/Controls/Download'
 import Examples from '@/ui/Controls/Examples'
+import Share from '@/ui/Controls/Share'
 import Help from './Help'
 import type { Palette } from '@/lib/types'
 
@@ -22,6 +23,7 @@ const Controls = ({ palette }: { palette: Palette }) => {
         title="Palette Examples"
         ranges={Object.values(palette.ranges)}
       />
+      <Share palette={palette}/>
       <Clipboard
         label="Copy palette data to clipboard"
         data={palette}

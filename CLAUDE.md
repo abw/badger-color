@@ -35,6 +35,8 @@ To check a build without changing `docs/`:
 - `lib/types.ts` the palette, range, stop and curve types.
 - `lib/utils/` code with no React in it: colour, bezier curves, names, storage.
   `parse.ts` checks palettes and ranges which come from outside the app.
+- `lib/share/` the compact palette format used in shared links. `website/share/`
+  opens them.
 - `lib/import/` and `bin/import/` build the standard palettes in
   `config/palette/` from `config/source/`.
 - `test/` tests, which mirror `lib/`.
@@ -50,6 +52,9 @@ To check a build without changing `docs/`:
   derived `hex`, and `locked` if it shouldn't be changed by the curves.
 - A curve (one each for `h`, `s`, `l`) is a bezier: `min`, `max`, `minControl`
   and `maxControl`.
+- Shared links (`#share=...` on the home page) hold a whole palette, compressed.
+  Old links must keep working, so a change to the format in `lib/share/pack.ts`
+  needs a new version number and support for the old one.
 - Tailwind numbers run the other way: 50 is the lightest, 950 the darkest.
 - Palettes are saved in the browser's `localStorage`, under
   `badger-color-palette-app`. Users have real work there, so any change to the

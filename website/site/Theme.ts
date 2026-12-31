@@ -14,6 +14,7 @@ export const Theme = {
     help:      'indigo',
     ok:        'blue',
     save:      'green',
+    share:     'purple',
     undo:      'grey',
   }
 }

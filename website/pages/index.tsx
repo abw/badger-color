@@ -29,6 +29,11 @@ const Index = () =>
         text="View some examples of UI components using this palette."
       />
       <ButtonHelp
+        color={Theme.colors.share}
+        icon="link"
+        text="Copy a link to the palette that you can send to someone else."
+      />
+      <ButtonHelp
         color={Theme.colors.clipboard}
         icon="clipboard"
         text="Copy the JSON data for the palette to the clipboard."
@@ -62,6 +67,18 @@ const Index = () =>
         icon="pen"
         text="Edit the palette metadata."
       />
+      <h2>Sharing a Palette</h2>
+      <p>
+        Click on the purple <b>link</b> button to copy a link to a palette.
+        Anyone who opens the link gets their own copy, in their{' '}
+        <b>My Palettes</b> menu, ready to edit.  All of the data is in the link
+        so it&apos;s quite long.
+      </p>
+      <p>
+        The link has the palette as it was when you copied it.  Changes that
+        either of you make later aren&apos;t shared, so send a new link if you
+        want to share those.
+      </p>
       <h2>Create a New Palette</h2>
       <p>
         Instead of cloning an existing palette you can create a new empty

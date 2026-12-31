@@ -16,6 +16,7 @@
       "@/svg/*":      ["./website/svg/*"],
       "@/theme/*":    ["./website/theme/*"],
       "@/ui/*":       ["./website/ui/*"],
+      "@/share/*":    ["./website/share/*"],
       "@/upload/*":   ["./website/upload/*"]
     },
     "target": "ES2022",

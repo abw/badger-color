@@ -1,6 +1,7 @@
 import Header   from './Header'
 import Sidebar  from './Sidebar'
 import Footer   from './Footer'
+import SharedPalette from '@/share/SharedPalette'
 import { Outlet } from 'react-router-dom'
 import { useTheme } from '@abw/react-night-and-day'
 
@@ -18,6 +19,7 @@ const Layout = () => {
         </main>
       </div>
       <Footer/>
+      <SharedPalette/>
     </div>
   )
 }
