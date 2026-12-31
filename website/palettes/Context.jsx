@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Generator } from '@abw/react-context'
+import { Model } from '@abw/react-model'
 import { fail } from '@abw/badger-utils'
 import {
   setHex,
@@ -15,7 +15,7 @@ import {
   sortRanges
 } from '@/lib/utils/index.js'
 
-const Context = ({render}) => {
+const Context = () => {
   //--------------------------------------------------------------------------
   // Options
   //--------------------------------------------------------------------------
@@ -290,7 +290,7 @@ const Context = ({render}) => {
     }
   }
 
-  return render({
+  return {
     // options
     options,
     toggleNames,
@@ -333,9 +333,9 @@ const Context = ({render}) => {
     lAtStop,
     hslAtStop,
     setStop
-  })
+  }
 }
 
-const generated = Generator(Context)
+const generated = Model(Context)
 export const { Provider: PalettesProvider, Consumer, Use: usePalettes } = generated
 export default generated

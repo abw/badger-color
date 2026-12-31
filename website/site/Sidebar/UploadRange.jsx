@@ -36,7 +36,7 @@ const Upload = ({
             })
           }
         }
-        catch (e) {
+        catch {
           setStatus({
             ok: false,
             error: 'Not a valid JSON file'

@@ -12,9 +12,10 @@ This repository is public. Don't add anything private to it, including here.
     pnpm dev           # the app, with Vite
     pnpm build:docs    # build the app into docs/
     pnpm lint
-    pnpm exec vitest run --reporter=default
+    pnpm test          # one-off run; also test:watch and test:ui
 
-`pnpm test` opens the Vitest UI and doesn't exit, so use the last one instead.
+To check a build without changing `docs/`:
+`pnpm exec vite build --outDir ../tmp/docs-check`.
 
 ## Layout
 
@@ -29,6 +30,7 @@ This repository is public. Don't add anything private to it, including here.
 - `lib/utils/` code with no React in it: colour, bezier curves, names, storage.
 - `lib/import/` and `bin/import/` build the standard palettes in
   `config/palette/` from `config/source/`.
+- `test/` tests, which mirror `lib/`.
 - `docs/` is committed build output for the website. Never edit it by hand.
 - `dist/`, `coverage/` and `tmp/` are ignored by git.
 
@@ -48,6 +50,13 @@ This repository is public. Don't add anything private to it, including here.
 
 ## Gotchas
 
+- Contexts are built with `Model()` from `@abw/react-model`.
+- A form's `onSubmit` must return a response, e.g. `{ ok: true }`, or Badger Form
+  reports an error.
+- Path aliases are in `aliases.js`.
+- Sass is pinned, and the stylesheets use `@import`, to match Badger CSS.
+- After upgrading Vite or React, restart the server and delete
+  `node_modules/.vite` if the app fails to start.
 - pnpm can reinstall `node_modules` and rewrite `pnpm-lock.yaml` before running
   a script. Check `git status` afterwards.
 - On GitHub Pages, `404.html` redirects to the home page and loses the path, so

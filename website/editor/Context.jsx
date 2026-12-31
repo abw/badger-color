@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { bezier, bezierInverse, clamper } from '@/lib/utils/index.js'
 import { usePalettes } from '@/palettes/Context.jsx'
-import { Generator } from '@abw/react-context'
+import { Model } from '@abw/react-model'
 
 const clamp100 = clamper(0, 100)
 
@@ -14,8 +14,7 @@ const Context = ({
   endRadius=3,
   controlRadius=2.5,
   stopSelectRadius=2.5,
-  masterRadius=2.5,
-  render
+  masterRadius=2.5
 }) => {
   const { range, options, controls } = usePalettes()
   const { stops, curves } = range
@@ -97,7 +96,7 @@ const Context = ({
   const stopTime = bezierInverse(stopX, 0, minControl.x, maxControl.x, 100)
   const stopY = bezier(stopTime, min, minControl.y, maxControl.y, max)
 
-  return render({
+  return {
     title,
     curveName,
     curve,
@@ -149,10 +148,10 @@ const Context = ({
     controlRadius,
     stopSelectRadius,
     masterRadius
-  })
+  }
 }
 
-const generated = Generator(Context)
+const generated = Model(Context)
 export const { Provider, Consumer, Use: useEditor } = generated
 export default generated
 

@@ -1,0 +1,6 @@
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@abw/badger-css@2.0.1'
+  - '@abw/badger-react-ui@2.1.0'

@@ -1,6 +1,3 @@
-export const GettingStarted = [
-  { to: '/getting-started', text: 'Getting Started' },
-]
 export const Styles = [
   { to: '/styles/',         text: 'Introduction' },
   { to: '/styles/colors',   text: 'Colors' },

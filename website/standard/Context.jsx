@@ -1,11 +1,11 @@
-import { Generator } from '@abw/react-context'
+import { Model } from '@abw/react-model'
 import { usePalettes } from '../palettes/Context.jsx'
 
-const Context = ({palette, render}) => {
+const Context = ({ palette }) => {
   const { options } = usePalettes()
-  return render({ palette, options })
+  return { palette, options }
 }
 
-const generated = Generator(Context)
+const generated = Model(Context)
 export const { Provider, Consumer, Use: usePalette } = generated
 export default generated

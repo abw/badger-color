@@ -5,7 +5,7 @@ export const imgUrl = uri =>
 // root directory where they are defined.  They are included as the define
 // options in vite.config.js and vite.docs.js
 
-// eslint-disable-next-line no-undef
+ 
 export const version = PACKAGE_VERSION
-// eslint-disable-next-line no-undef
+ 
 export const date = BUILD_DATE

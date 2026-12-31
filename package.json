@@ -1,22 +1,9 @@
 {
   "name": "@abw/badger-color",
   "version": "0.0.11",
+  "private": true,
   "description": "Color Palette Designer",
   "type": "module",
-  "main": "./dist/badger-color.umd.cjs",
-  "module": "./dist/badger-color.js",
-  "files": [
-    "dist"
-  ],
-  "exports": {
-    ".": {
-      "import": "./dist/badger-color.js",
-      "require": "./dist/badger-color.umd.cjs"
-    }
-  },
-  "bin": {
-    "badger-color-scss": "./dist/bin/badger-color-scss.js"
-  },
   "author": "Andy Wardley",
   "license": "ISC",
   "keywords": [
@@ -25,15 +12,7 @@
     "palette",
     "designer"
   ],
-  "scripts": {
-    "dev": "vite --config vite.docs.js",
-    "build": "vite build",
-    "test": "vitest --ui --coverage",
-    "color": "bin/badger-color-scss.js -p config/palette/badger2.json -o styles/palette -y -v",
-    "build:docs": "vite build --config vite.docs.js",
-    "preview": "vite preview --config vite.docs.js",
-    "lint": "eslint 'website/**/*.{js,jsx}' 'lib/**/*.{js,jsx}'"
-  },
+  "homepage": "https://badgerpower.com/badger-color/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/abw/badger-color.git"
@@ -41,39 +20,55 @@
   "bugs": {
     "url": "https://github.com/abw/badger-color/issues"
   },
+  "scripts": {
+    "dev": "vite",
+    "build:docs": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui --coverage"
+  },
   "dependencies": {
-    "@abw/badger": "^1.2.4",
-    "@abw/badger-css": "^1.1.11",
-    "@abw/badger-filesystem": "^1.0.6",
-    "@abw/badger-react-ui": "^1.1.16",
-    "@abw/badger-utils": "^1.1.0"
+    "@abw/badger-css": "^2.0.1",
+    "@abw/badger-react-ui": "^2.1.0",
+    "@abw/badger-timestamp": "^1.2.3",
+    "@abw/badger-utils": "^1.2.7",
+    "@abw/react-model": "^1.0.2",
+    "@abw/react-night-and-day": "^1.0.0",
+    "chroma-js": "^3.3.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6",
+    "react-syntax-highlighter": "^16.1.2",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
-    "@abw/badger-timestamp": "^1.0.6",
-    "@abw/react-context": "^2.0.4",
-    "@abw/react-formula": "0.0.5",
-    "@abw/react-night-and-day": "^0.0.5",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^14.0.0",
-    "@types/react": "^18.0.28",
-    "@types/react-dom": "^18.0.11",
-    "@vitejs/plugin-react": "^3.1.0",
-    "@vitest/coverage-c8": "^0.31.0",
-    "@vitest/ui": "^0.31.0",
-    "chroma-js": "^2.4.2",
-    "eslint": "^8.37.0",
-    "eslint-plugin-react": "^7.32.2",
-    "jsdom": "^21.1.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.10.0",
-    "react-syntax-highlighter": "^15.5.0",
-    "rollup-plugin-copy": "^3.4.0",
-    "sass": "^1.60.0",
-    "vite": "^4.2.0",
-    "vite-jsconfig-paths": "^2.0.1",
-    "vite-plugin-svgr": "^3.2.0",
-    "vitest": "^0.31.0",
-    "yup": "^1.2.0"
-  }
+    "@abw/badger-filesystem": "^1.4.0",
+    "@eslint/js": "^9.39.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/chroma-js": "^3.1.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^15.15.0",
+    "jsdom": "^24.1.3",
+    "sass": "=1.78.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vite-plugin-svgr": "^5.2.0",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.29.0"
 }

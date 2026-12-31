@@ -40,9 +40,11 @@ const Edit = ({ palette, range, editRange, close }) => {
   const [form, setForm] = useState(false)
   const initialURI = range.uri
   const submit = values => {
+    // navigate here rather than in onSuccess - see palette/Controls/Edit.jsx
     editRange(values)
     close()
     navigate(URLS.palette.range(palette.uri, values.uri))
+    return { ok: true }
   }
   const checkURIAvailable = (value, field, resolve, reject) => {
     const existing = palette.ranges[value]

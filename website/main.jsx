@@ -16,7 +16,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <NightAndDay storageKey="theme" defaultVariant={SIDEBAR}>
       <ThemeProvider>
         <PalettesProvider>
-          <RouterProvider router={Router} />
+          <RouterProvider router={Router}/>
         </PalettesProvider>
       </ThemeProvider>
     </NightAndDay>

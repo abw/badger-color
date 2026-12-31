@@ -18,9 +18,11 @@ const Edit = () => {
         aria-label="Edit range metadata"
 
       />
-      <Modal open={open} close={close} className="text-left">
-        <Form close={close}/>
-      </Modal>
+      { open &&
+        <Modal open={open} close={close} className="text-left">
+          <Form close={close}/>
+        </Modal>
+      }
     </>
   )
 }

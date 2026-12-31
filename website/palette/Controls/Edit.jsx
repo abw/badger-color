@@ -46,10 +46,12 @@ const Edit = ({ palette, palettes, editPalette }) => {
   const initialURI = palette.uri
   const close = () => setOpen(false)
   const submit = values => {
+    // The URI may have changed, in which case this component is unmounted
+    // before an onSuccess handler would be called, so navigate here instead
     editPalette(values)
-    form.reset()
     setOpen(false)
     navigate(URLS.palette.home(values.uri))
+    return { ok: true }
   }
   const checkURIAvailable = (value, field, resolve, reject) => {
     const existing = palettes[value]
@@ -75,41 +77,43 @@ const Edit = ({ palette, palettes, editPalette }) => {
         data-tooltip="bottom right"
         aria-label="Edit palette metadata"
       />
-      <Modal open={open} close={close} className="text-left">
-        <header>
-          <h2 className="mar-v-none">Edit Palette Metadata</h2>
-        </header>
-        <Form
-          fields={fields}
-          values={palette}
-          onLoad={setForm}
-          onSubmit={submit}
-          wide
-        >
-          <NameField/>
-          <Field
-            name="uri"
-            validate={checkURIAvailable}
+      { open &&
+        <Modal open={open} close={close} className="text-left">
+          <header>
+            <h2 className="mar-v-none">Edit Palette Metadata</h2>
+          </header>
+          <Form
+            fields={fields}
+            values={palette}
+            onLoad={setForm}
+            onSubmit={submit}
             wide
-          />
-          <Fields names="comment source" wide/>
-        </Form>
-        <footer className="flex space mar-t-8">
-          <Button
-            color={Theme.colors.cancel}
-            text="Cancel"
-            iconRight="cross"
-            outline
-            onClick={close}
-          />
-          <Button
-            color={Theme.colors.save}
-            text="Save"
-            iconRight="check"
-            onClick={e => form.submit(e)}
-          />
-        </footer>
-      </Modal>
+          >
+            <NameField/>
+            <Field
+              name="uri"
+              validate={checkURIAvailable}
+              wide
+            />
+            <Fields names="comment source" wide/>
+          </Form>
+          <footer className="flex space mar-t-8">
+            <Button
+              color={Theme.colors.cancel}
+              text="Cancel"
+              iconRight="cross"
+              outline
+              onClick={close}
+            />
+            <Button
+              color={Theme.colors.save}
+              text="Save"
+              iconRight="check"
+              onClick={e => form.submit(e)}
+            />
+          </footer>
+        </Modal>
+      }
     </>
   )
 }

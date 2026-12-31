@@ -1,138 +1,50 @@
 # badger-color
 
-This is a collection of tools including an online editor for designing color
-palettes and exporting them as CSS and/or SCSS variables.
+Badger Color is a web app for designing color palettes.
 
-The palette editor is available here: https://abw.github.io/badger-color
-
-This is a work-in-progress in a pre-release state.
-
-## Installation
-
-Add the `@abw/badger-color` module to your project using your favourite
-package manager.  Unless you're planning on running the online editor it
-should be sufficient to add it as a dev dependency.
-
-```bash
-## using npm
-$ npm add -D @abw/badger-color
-
-## using yarn
-$ yarn add -D @abw/badger-color
-
-## using pnpm
-$ pnpm add -D @abw/badger-color
-```
+You can use it here: https://badgerpower.com/badger-color/
 
 ## Design a Palette
 
-Use the [online palette editor](https://abw.github.io/badger-color) to design
-a color palette.
+Start by cloning one of the standard palettes or by creating a new one. The
+home page has a guide to editing the color ranges.
 
-Click on the download button to download the palette data as a JSON file.
-Save this to your project somewhere.
+Your palettes are saved in your web browser. Click on the download button to
+save a copy of the palette data as a JSON file. You can upload it again later,
+or in a different browser.
 
-## Export Palette Data
+## Generate Stylesheets
 
-Run the following command to export the palette data as SCSS files containing
-SCSS variables and CSS custom properties for each of the color ranges in your
-palette.
-
-```bash
-$ npm badger-color-scss
-```
-
-It will prompt you to enter the path to your palette JSON file and an output
-directory for the generated files.
+Use [@abw/badger-palette](https://github.com/abw/badger-palette) to generate
+stylesheets from the JSON file.
 
 ```bash
-✔ Where is the palette data file? … path/to/palette.json
-✔ Where should the output files be written? … styles
+$ pnpm add -D @abw/badger-palette
+$ pnpm badger-palette -p path/to/palette.json -o styles/color
 ```
 
-You can also provide command line options to avoid the questions.  Use the
-`-h` or `--help` option to see a summary of the options.  A typical invocation
-will look like this:
-
-```bash
-$ npm badger-color-scss -p path/to/palette.json -o outdir -y -q
-```
-
-The script will generate a `colors.scss` file in the output directory and
-separate files in the `color` sub-directory for each of the color ranges in
-your palette.  The `colors.scss` will import each of the color range files.
-
-## Add Palette Data to Your Stylesheet
-
-Import the generated `colors.scss` file into your main stylesheet SCSS file.
-
-```scss
-@import "path/to/colors.scss";
-```
-
-Then start using the colors.  You can use the generated SCSS variables:
-
-```scss
-.example {
-  color: $blue-50;
-}
-```
-
-Or you can use the generated CSS custom properties:
-
-```css
-.example {
-  color: var(--blue-50);
-}
-```
+This replaces the `badger-color-scss` command that was in earlier versions of
+the `@abw/badger-color` package.
 
 ## Notes for Maintainers
 
-Check out the repository.
+Check out the repository and install the dependencies.
 
 ```bash
 $ git clone https://github.com/abw/badger-color.git
 $ cd badger-color
-```
-
-Install the dependencies.
-
-```bash
 $ pnpm install
 ```
 
-To run the development server.
+| Command | |
+| --- | --- |
+| `pnpm dev` | Run the development server |
+| `pnpm test` | Run the tests |
+| `pnpm test:watch` | Run the tests when a file changes |
+| `pnpm test:ui` | Run the tests with the Vitest UI and coverage |
+| `pnpm lint` | Check the source code |
+| `pnpm build:docs` | Build the web site into `docs` |
+| `pnpm preview` | Preview the built web site |
 
-```bash
-$ pnpm dev
-```
-
-To run the tests.
-
-```bash
-$ pnpm test
-```
-
-To build for production.
-
-```bash
-$ pnpm build
-```
-
-To build the documentation.
-
-```bash
-$ pnpm build:docs
-```
-
-To preview the documentation.
-
-```bash
-$ pnpm preview
-```
-
-Check source code for formatting errors.
-
-```bash
-$ pnpm lint
-```
+The standard palettes in `config/palette` are built from the files in
+`config/source` by the scripts in `bin/import`.

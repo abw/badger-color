@@ -3,7 +3,7 @@ import Theme from '@/site/Theme.jsx'
 import Examples from '@/examples/index.jsx'
 import { Consumer } from '../Context.jsx'
 import { useTheme } from '@abw/react-night-and-day'
-import { exportRangeCSSItems } from '@/lib/export/palette.js'
+import { rangeCSSItems } from '@/lib/utils/css.js'
 import { Button, Modal, Checkbox } from '@abw/badger-react-ui'
 
 const ShowExamples = ({ palette }) => {
@@ -40,7 +40,7 @@ const ShowExamples = ({ palette }) => {
               <div
                 key={range.uri}
                 className={`examples ${dark ? 'dark' : 'light'}`}
-                style={exportRangeCSSItems(range, { uri: 'color' })}
+                style={rangeCSSItems(range, { uri: 'color' })}
               >
                 <h2>{range.name}</h2>
                 <Examples/>

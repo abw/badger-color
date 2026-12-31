@@ -19,7 +19,7 @@ const EditSwatch = ({
   const [form, setForm] = useState(false)
   const submit = values => {
     setStop(stop.n, colorToHSL(values.hex))
-    close()
+    return { ok: true }
   }
   return (
     <Modal open={true} close={close}>
@@ -29,6 +29,7 @@ const EditSwatch = ({
         values={stop}
         onLoad={setForm}
         onSubmit={submit}
+        onSuccess={close}
         wide
       >
         <Field name="hex" wide/>

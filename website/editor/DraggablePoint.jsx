@@ -39,7 +39,7 @@ const DraggablePoint = ({
   }
 
   const mouseDown = e => {
-    let pos = cursorPoint(e)
+    const pos = cursorPoint(e)
     const element = e.target
     pos.x -= parseFloat(element.getAttributeNS(null, 'cx'))
     pos.y -= parseFloat(element.getAttributeNS(null, 'cy'))

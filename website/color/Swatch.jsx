@@ -23,7 +23,7 @@ export const Swatch = ({
     : hslToCSS(color)
   const lum = hslToLuminance(color)
 
-  let classes = ['swatch', lum > 0.5 ? 'light' : 'dark']
+  const classes = ['swatch', lum > 0.5 ? 'light' : 'dark']
   if (onClick || clickable) {
     classes.push('clickable')
   }

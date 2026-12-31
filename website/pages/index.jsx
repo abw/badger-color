@@ -1,10 +1,10 @@
 import React from 'react'
 import Theme from '../site/Theme.jsx'
 import ButtonHelp from '@/help/ButtonHelp.jsx'
-import { ReactComponent as Badger    } from '@/svg/badger-color.svg'
-import { ReactComponent as UK        } from '@/svg/uk.svg'
-import { ReactComponent as Canada    } from '@/svg/canada.svg'
-import { ReactComponent as Australia } from '@/svg/australia.svg'
+import Badger from '@/svg/badger-color.svg?react'
+import UK from '@/svg/uk.svg?react'
+import Canada from '@/svg/canada.svg?react'
+import Australia from '@/svg/australia.svg?react'
 
 const Index = () =>
   <div>
@@ -187,12 +187,9 @@ const Index = () =>
 
       <h2>Generating Stylesheets</h2>
       <p>
-        Badger-Color provides some utilities for generating SCSS files to
-        define the colors in a palette as both SCSS variables and CSS
-        variables.
-      </p>
-      <p>
-        Unfortunately I haven&apos;t written the documentation for that yet.
+        Download the JSON data for your palette, then use{' '}
+        <a href="https://github.com/abw/badger-palette">Badger Palette</a>{' '}
+        to generate SCSS files from it.
       </p>
 
       <h2>Terminology <span className="small">(as used here)</span></h2>
