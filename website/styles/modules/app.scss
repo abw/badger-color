@@ -24,10 +24,11 @@ $item-margin-left: 0.5rem;
     box-shadow:
       inset 0 6px 4px -4px var(--app-top-shadow),
       inset -2px 0 2px var(--app-side-shadow);
-    flex-basis: var(--sidebar-width);
+    // fixed width: the hidden sidebar has a negative margin of the same size
+    flex: 0 0 var(--sidebar-width);
     margin-left: var(--sidebar-margin-left);
     transition: margin-left 300ms ease-in-out, background-color $theme-transition ease-in-out;
-    overflow: visible;
+    overflow: hidden auto;
   }
   & > main {
     background-color: var(--app-main-back);

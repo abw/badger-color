@@ -37,14 +37,14 @@ const Sidebar = ({
               color="violet"
               icon="upload"
               onClick={openUpload}
-              data-tooltip="bottom left"
+              data-tooltip="bottom right"
               aria-label="Upload a palette"
             />
             <Button
               color="green"
               icon="plus"
               onClick={newPalette}
-              data-tooltip="bottom left"
+              data-tooltip="bottom right"
               aria-label="Create a new palette"
             />
           </div>

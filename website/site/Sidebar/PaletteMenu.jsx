@@ -25,14 +25,14 @@ const PaletteMenu = ({
               color="violet"
               icon="upload"
               onClick={openUpload}
-              data-tooltip="bottom left"
+              data-tooltip="bottom right"
               aria-label="Upload a range"
             />
             <Button
               color={Theme.colors.add}
               icon="plus"
               onClick={newRange}
-              data-tooltip="bottom left"
+              data-tooltip="bottom right"
               aria-label="Add a range"
             />
           </div>
